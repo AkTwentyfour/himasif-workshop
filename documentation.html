@@ -1,0 +1,885 @@
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Workshop Himasif</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'poppins', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 3rem 0;
+            border-bottom: 2px solid #7c3aed;
+            margin-bottom: 3rem;
+        }
+
+        header h1 {
+            color: #c4b5fd;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: #a78bfa;
+            font-size: 1.1rem;
+        }
+
+        /* Step Section */
+        .step-section {
+            margin-bottom: 4rem;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-section h2 {
+            color: #c4b5fd;
+            font-size: 1.8rem;
+        }
+
+        .step-description {
+            background: #1a1a2e;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #7c3aed;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-description p {
+            color: #d1d5db;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-description ul {
+            margin-left: 1.5rem;
+            color: #a78bfa;
+        }
+
+        .step-description li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Code Card */
+        .code-card {
+            background: #0d1426;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid #2d3748;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.1);
+        }
+
+        .code-header {
+            background: #1a1a2e;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #2d3748;
+        }
+
+        .code-filename {
+            color: #a78bfa;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .copy-button {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .copy-button:hover {
+            background: #a855f7;
+            transform: translateY(-2px);
+        }
+
+        .copy-button.copied {
+            background: #10b981;
+        }
+
+        .code-content {
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+
+        pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .code-tag {
+            color: #569cd6;
+        }
+
+        .code-attribute {
+            color: #9cdcfe;
+        }
+
+        .code-value {
+            color: #ce9178;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-selector {
+            color: #d7ba7d;
+        }
+
+        .code-property {
+            color: #9cdcfe;
+        }
+
+        .code-function {
+            color: #dcdcaa;
+        }
+
+        .code-keyword {
+            color: #c586c0;
+        }
+
+        .code-number {
+            color: #b5cea8;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #7c3aed15 0%, #a855f715 100%);
+            border: 1px solid #7c3aed;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box h3 {
+            color: #c4b5fd;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .info-box p {
+            color: #d1d5db;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 4rem;
+            border-top: 2px solid #7c3aed;
+        }
+
+        footer p {
+            color: #a78bfa;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .step-section h2 {
+                font-size: 1.4rem;
+            }
+
+            .code-content {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header style="padding-block: 2rem;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2>Portfolio Website Documentation</h2>
+                <p style="font-size: 15px;">A Complete step-by-step guide using HTML, CSS, and JavaScript by <i>Himasif Workshop</i></p>
+            </div>
+            <div>
+                <a href="/index.html" target="_blank" style="color: #a78bfa; text-decoration: none; font-weight: bold;">Visit Website</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Step 1 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <h2>Struktur HTML Dasar</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah pertama:</strong> Buat file HTML dengan struktur dasar. File ini akan menjadi fondasi
+                    website portfolio kita.</p>
+                <ul>
+                    <li>Buat file baru dengan nama <code>index.html</code></li>
+                    <li>Tambahkan DOCTYPE dan struktur HTML5</li>
+                    <li>Set viewport untuk responsive design</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">index.html</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">&lt;!DOCTYPE</span> <span class="code-attribute">html</span><span class="code-tag">&gt;</span>
+<span class="code-tag">&lt;html</span><span class="code-tag">&gt;</span>
+<span class="code-tag">&lt;head&gt;</span>
+    <span class="code-tag">&lt;title&gt;</span>Portfolio - Your Name<span class="code-tag">&lt;/title&gt;</span>
+<span class="code-tag">&lt;/head&gt;</span>
+<span class="code-tag">&lt;body&gt;</span>
+    <span class="code-comment">&lt;!-- Konten html akan ditambahkan di sini --&gt;</span>
+<span class="code-tag">&lt;/body&gt;</span>
+<span class="code-tag">&lt;/html&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p>DOCTYPE memberitahu browser bahwa ini adalah dokumen HTML5. Tag meta viewport membuat website
+                    responsive di
+                    berbagai ukuran layar.</p>
+            </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <h2>CSS Reset & Body Styling</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah kedua:</strong> Tambahkan CSS untuk styling dengan membuat file baru bernama
+                    style.css</p>
+                <ul>
+                    <li>Reset margin dan padding semua elemen</li>
+                    <li>Set box-sizing untuk kemudahan sizing</li>
+                    <li>Tambahkan font dan background gradient</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">style.css (dalam file style.css)</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-selector">*</span> {
+    <span class="code-property">margin</span>: <span class="code-number">0</span>;
+    <span class="code-property">padding</span>: <span class="code-number">0</span>;
+    <span class="code-property">box-sizing</span>: border-box;
+}
+
+<span class="code-selector">body</span> {
+    <span class="code-property">font-family</span>: <span class="code-string">'Segoe UI'</span>, Tahoma, Geneva, Verdana, sans-serif;
+    <span class="code-property">line-height</span>: <span class="code-number">1.6</span>;
+    <span class="code-property">color</span>: <span class="code-value">#333</span>;
+    <span class="code-property">background</span>: <span class="code-function">linear-gradient</span>(<span class="code-number">135deg</span>, <span class="code-value">#667eea</span> <span class="code-number">0%</span>, <span class="code-value">#764ba2</span> <span class="code-number">100%</span>);
+    <span class="code-property">min-height</span>: <span class="code-number">100vh</span>;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p>Universal selector (*) mereset semua elemen. Box-sizing: border-box membuat width/height include
+                    padding dan
+                    border, memudahkan perhitungan layout.</p>
+            </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <h2>Header dengan Flexbox</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah ketiga:</strong> Buat header dengan logo dan navigasi menggunakan flexbox.</p>
+                <ul>
+                    <li>Gunakan flexbox untuk layout horizontal</li>
+                    <li>Justify-content: space-between untuk spacing otomatis</li>
+                    <li>Tambahkan hover effect untuk link</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">HTML - Header</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">&lt;header&gt;</span>
+    <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"logo"</span><span class="code-tag">&gt;</span>YourName<span class="code-tag">&lt;/div&gt;</span>
+    <span class="code-tag">&lt;nav&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#home"</span><span class="code-tag">&gt;</span>Home<span class="code-tag">&lt;/a&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#projects"</span><span class="code-tag">&gt;</span>Projects<span class="code-tag">&lt;/a&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#contact"</span><span class="code-tag">&gt;</span>Contact<span class="code-tag">&lt;/a&gt;</span>
+    <span class="code-tag">&lt;/nav&gt;</span>
+<span class="code-tag">&lt;/header&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">CSS - Header</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">/* Header */</span>
+                    <pre><code><span class="code-selector">header</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">justify-content</span>: space-between;
+    <span class="code-property">align-items</span>: center;
+    <span class="code-property">padding</span>: <span class="code-number">2rem 5%</span>;
+    <span class="code-property">background</span>: <span class="code-function">rgba</span>(<span class="code-number">255, 255, 255, 0.95</span>);
+    <span class="code-property">box-shadow</span>: <span class="code-number">0 2px 10px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.1</span>);
+}
+
+<span class="code-selector">.logo</span> {
+    <span class="code-property">font-size</span>: <span class="code-number">1.5rem</span>;
+    <span class="code-property">font-weight</span>: bold;
+    <span class="code-property">color</span>: <span class="code-value">#667eea</span>;
+}
+
+<span class="code-selector">nav</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">gap</span>: <span class="code-number">2rem</span>;
+}
+
+<span class="code-selector">nav a</span> {
+    <span class="code-property">text-decoration</span>: none;
+    <span class="code-property">color</span>: <span class="code-value">#333</span>;
+    <span class="code-property">transition</span>: color <span class="code-number">0.3s</span>;
+}
+
+<span class="code-selector">nav a:hover</span> {
+    <span class="code-property">color</span>: <span class="code-value">#667eea</span>;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p>Display: flex membuat header menjadi flex container. Justify-content: space-between mendorong logo ke
+                    kiri
+                    dan nav ke kanan. Gap memberikan jarak antar item nav.</p>
+            </div>
+        </section>
+
+        <!-- Step 4 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <h2>Hero Section</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah keempat:</strong> Buat hero section dengan centered content menggunakan flexbox.</p>
+                <ul>
+                    <li>Flex-direction: column untuk susunan vertikal</li>
+                    <li>Align-items: center untuk centered horizontal</li>
+                    <li>Justify-content: center untuk centered vertical</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">HTML - Hero</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">&lt;section</span> <span class="code-attribute">class</span>=<span class="code-value">"hero"</span> <span class="code-attribute">id</span>=<span class="code-value">"home"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h1&gt;</span>Hi, I'm a Creative Developer<span class="code-tag">&lt;/h1&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>Building beautiful and functional web experiences with passion and precision<span class="code-tag">&lt;/p&gt;</span>
+    <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#projects"</span> <span class="code-attribute">class</span>=<span class="code-value">"cta-button"</span><span class="code-tag">&gt;</span>View My Work<span class="code-tag">&lt;/a&gt;</span>
+<span class="code-tag">&lt;/section&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">CSS - Hero</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">/* Hero Section */</span>
+                    <pre><code><span class="code-selector">.hero</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">flex-direction</span>: column;
+    <span class="code-property">align-items</span>: center;
+    <span class="code-property">justify-content</span>: center;
+    <span class="code-property">padding</span>: <span class="code-number">5rem 5%</span>;
+    <span class="code-property">text-align</span>: center;
+    <span class="code-property">color</span>: white;
+}
+
+<span class="code-selector">.hero h1</span> {
+    <span class="code-property">font-size</span>: <span class="code-number">3rem</span>;
+    <span class="code-property">margin-bottom</span>: <span class="code-number">1rem</span>;
+    <span class="code-property">text-shadow</span>: <span class="code-number">2px 2px 4px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.2</span>);
+}
+
+<span class="code-selector">.hero p</span> {
+    <span class="code-property">font-size</span>: <span class="code-number">1.3rem</span>;
+    <span class="code-property">margin-bottom</span>: <span class="code-number">2rem</span>;
+    <span class="code-property">max-width</span>: <span class="code-number">600px</span>;
+}
+
+<span class="code-selector">.cta-button</span> {
+    <span class="code-property">padding</span>: <span class="code-number">1rem 2.5rem</span>;
+    <span class="code-property">background</span>: white;
+    <span class="code-property">color</span>: <span class="code-value">#667eea</span>;
+    <span class="code-property">text-decoration</span>: none;
+    <span class="code-property">border-radius</span>: <span class="code-number">50px</span>;
+    <span class="code-property">font-weight</span>: bold;
+    <span class="code-property">transition</span>: transform <span class="code-number">0.3s</span>, box-shadow <span class="code-number">0.3s</span>;
+    <span class="code-property">box-shadow</span>: <span class="code-number">0 4px 15px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.2</span>);
+}
+
+<span class="code-selector">.cta-button:hover</span> {
+    <span class="code-property">transform</span>: <span class="code-function">translateY</span>(<span class="code-number">-3px</span>);
+    <span class="code-property">box-shadow</span>: <span class="code-number">0 6px 20px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.3</span>);
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p>Flex-direction: column mengubah main axis menjadi vertikal. Transform: translateY(-3px) pada hover
+                    membuat
+                    button terangkat. Transition membuat animasi smooth.</p>
+            </div>
+        </section>
+
+        <!-- Step 5 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <h2>Project Cards dengan Flexbox</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah kelima:</strong> Buat grid project cards yang responsive menggunakan flexbox.</p>
+                <ul>
+                    <li>Flex-wrap: wrap untuk baris baru otomatis</li>
+                    <li>Gap untuk jarak antar card</li>
+                    <li>Flex: 1 untuk ukuran dinamis</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">HTML - Projects</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">&lt;section</span> <span class="code-attribute">class</span>=<span class="code-value">"projects"</span> <span class="code-attribute">id</span>=<span class="code-value">"projects"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;h2</span> <span class="code-attribute">class</span>=<span class="code-value">"section-title"</span><span class="code-tag">&gt;</span>Featured Projects<span class="code-tag">&lt;/h2&gt;</span>
+    <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"project-grid"</span><span class="code-tag">&gt;</span>
+        <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"project-card"</span><span class="code-tag">&gt;</span>
+            <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"card-image"</span><span class="code-tag">&gt;</span>🎨<span class="code-tag">&lt;/div&gt;</span>
+            <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"card-content"</span><span class="code-tag">&gt;</span>
+                <span class="code-tag">&lt;h3&gt;</span>Design System<span class="code-tag">&lt;/h3&gt;</span>
+                <span class="code-tag">&lt;p&gt;</span>A comprehensive design system<span class="code-tag">&lt;/p&gt;</span>
+                <span class="code-tag">&lt;button</span> <span class="code-attribute">class</span>=<span class="code-value">"expand-btn"</span> <span class="code-attribute">onclick</span>=<span class="code-value">"toggleDetails(this)"</span><span class="code-tag">&gt;</span>
+                    Learn More
+                <span class="code-tag">&lt;/button&gt;</span>
+                <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"card-details"</span><span class="code-tag">&gt;</span>
+                    <span class="code-tag">&lt;p&gt;&lt;strong&gt;</span>Technologies:<span class="code-tag">&lt;/strong&gt;</span> HTML, CSS, JS<span class="code-tag">&lt;/p&gt;</span>
+                    <span class="code-tag">&lt;p&gt;&lt;strong&gt;</span>Duration:<span class="code-tag">&lt;/strong&gt;</span> 3 months<span class="code-tag">&lt;/p&gt;</span>
+                <span class="code-tag">&lt;/div&gt;</span>
+            <span class="code-tag">&lt;/div&gt;</span>
+        <span class="code-tag">&lt;/div&gt;</span>
+    <span class="code-tag">&lt;/div&gt;</span>
+<span class="code-tag">&lt;/section&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">CSS - Projects</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">/* Projects Section */</span>
+                    <pre><code><span class="code-selector">.projects</span> {
+    <span class="code-property">padding</span>: <span class="code-number">4rem 5%</span>;
+    <span class="code-property">background</span>: white;
+}
+
+<span class="code-selector">.section-title</span> {
+    <span class="code-property">text-align</span>: center;
+    <span class="code-property">font-size</span>: <span class="code-number">2.5rem</span>;
+    <span class="code-property">margin-bottom</span>: <span class="code-number">3rem</span>;;
+    <span class="code-property">color</span>: #333;
+}
+
+<span class="code-selector">.project-grid</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">gap</span>: <span class="code-number">2rem</span>;
+    <span class="code-property">flex-wrap</span>: wrap;
+    <span class="code-property">justify-content</span>: center;
+}
+
+<span class="code-selector">.project-card</span> {
+    <span class="code-property">flex</span>: <span class="code-number">1</span>;
+    <span class="code-property">min-width</span>: <span class="code-number">280px</span>;
+    <span class="code-property">max-width</span>: <span class="code-number">350px</span>;
+    <span class="code-property">background</span>: white;
+    <span class="code-property">border-radius</span>: <span class="code-number">15px</span>;
+    <span class="code-property">overflow</span>: hidden;
+    <span class="code-property">box-shadow</span>: <span class="code-number">0 4px 15px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.1</span>);
+    <span class="code-property">transition</span>: transform <span class="code-number">0.3s</span>, box-shadow <span class="code-number">0.3s</span>;
+    <span class="code-property">cursor</span>: pointer;
+}
+
+<span class="code-selector">.project-card:hover</span> {
+    <span class="code-property">transform</span>: <span class="code-function">translateY</span>(<span class="code-number">-10px</span>);
+    <span class="code-property">box-shadow</span>: <span class="code-number">0 8px 25px</span> <span class="code-function">rgba</span>(<span class="code-number">0, 0, 0, 0.2</span>);
+}
+
+<span class="code-selector">.card-image</span> {
+    <span class="code-property">width</span>: <span class="code-number">100%</span>;
+    <span class="code-property">height</span>: <span class="code-number">200px</span>;
+    <span class="code-property">background</span>: <span class="code-function">linear-gradient</span>(<span class="code-number">135deg</span>, <span class="code-value">#667eea</span> <span class="code-number">0%</span>, <span class="code-value">#764ba2</span> <span class="code-number">100%</span>);
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">align-items</span>: center;
+    <span class="code-property">justify-content</span>: center;
+    <span class="code-property">font-size</span>: <span class="code-number">3rem</span>;
+}
+
+<span class="code-selector">.card-content</span> {
+    <span class="code-property">padding</span>: <span class="code-number">1.5rem</span>;
+}
+
+<span class="code-selector">.card-content h3</span> {
+    <span class="code-property">margin-bottom</span>: <span class="code-number">0.5rem</span>;
+    <span class="code-property">color</span>: #667eea;
+}
+
+<span class="code-selector">.card-content p</span> {
+    <span class="code-property">color</span>: #666;
+}
+</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p>Flex-wrap: wrap memungkinkan card pindah ke baris baru jika tidak cukup ruang. Min-width dan
+                    max-width
+                    mengontrol ukuran card agar tetap proporsional.</p>
+            </div>
+        </section>
+
+        <!-- Step 6 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <h2>Interaktif JavaScript - Toggle Details</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah keenam:</strong> Tambahkan JavaScript untuk membuat card interaktif dengan detail
+                    yang bisa
+                    expand/collapse.</p>
+                <ul>
+                    <li>Toggle class untuk show/hide details</li>
+                    <li>Update text button secara dinamis</li>
+                    <li>Smooth transition dengan CSS</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">CSS - Card Details</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">/* Interactive Card With JavaScript */</span>
+                    <pre><code><span class="code-selector">.card-details</span> {
+    <span class="code-property">max-height</span>: <span class="code-number">0</span>;
+    <span class="code-property">overflow</span>: hidden;
+    <span class="code-property">transition</span>: max-height <span class="code-number">0.3s</span> ease, padding <span class="code-number">0.3s</span> ease;
+    <span class="code-property">background</span>: <span class="code-value">#f8f9fa</span>;
+    <span class="code-property">border-radius</span>: <span class="code-number">8px</span>;
+}
+
+<span class="code-selector">.card-details.active</span> {
+    <span class="code-property">max-height</span>: <span class="code-number">200px</span>;
+    <span class="code-property">padding</span>: <span class="code-number">1rem</span>;
+}
+
+<span class="code-selector">.card-details p</span> {
+    <span class="code-property">font-size</span>: <span class="code-number">0.9rem</span>;
+    <span class="code-property">margin-bottom</span>: <span class="code-number">0.5rem</span>;
+}
+
+<span class="code-selector">.expand-btn</span> {
+    <span class="code-property">background</span>: <span class="code-value">#667eea</span>;
+    <span class="code-property">color</span>: white;
+    <span class="code-property">border</span>: none;
+    <span class="code-property">padding</span>: <span class="code-number">0.5rem 1.5rem</span>;
+    <span class="code-property">border-radius</span>: <span class="code-number">25px</span>;
+    <span class="code-property">cursor</span>: pointer;
+    <span class="code-property">transition</span>: background <span class="code-number">0.3s</span>;
+}
+
+<span class="code-selector">.expand-btn:hover</span> {
+    <span class="code-property">background</span>: <span class="code-value">#764ba2</span>;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">JavaScript - Toggle Function</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-keyword">function</span> <span class="code-function">toggleDetails</span>(button) {
+    <span class="code-comment">// Cari card parent dari button yang diklik</span>
+    <span class="code-keyword">const</span> card = button.<span class="code-function">closest</span>(<span class="code-string">'.project-card'</span>);
+    
+    <span class="code-comment">// Cari elemen details di dalam card</span>
+    <span class="code-keyword">const</span> details = card.<span class="code-function">querySelector</span>(<span class="code-string">'.card-details'</span>);
+    
+    <span class="code-comment">// Toggle class 'active' untuk show/hide</span>
+    details.classList.<span class="code-function">toggle</span>(<span class="code-string">'active'</span>);
+    
+    <span class="code-comment">// Ganti text button</span>
+    <span class="code-keyword">if</span> (details.classList.<span class="code-function">contains</span>(<span class="code-string">'active'</span>)) {
+        button.textContent = <span class="code-string">'Show Less'</span>;
+    } <span class="code-keyword">else</span> {
+        button.textContent = <span class="code-string">'Learn More'</span>;
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Penjelasan</h3>
+                <p><strong>closest()</strong> mencari parent terdekat dengan selector. <strong>querySelector()</strong>
+                    mencari
+                    child element. <strong>classList.toggle()</strong> add/remove class. Perubahan max-height dari 0 ke
+                    200px
+                    dengan transition menciptakan efek smooth expand.</p>
+            </div>
+        </section>
+
+        <!-- Step 7 -->
+        <section class="step-section">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <h2>Footer & Responsive Design</h2>
+            </div>
+
+            <div class="step-description">
+                <p><strong>Langkah terakhir:</strong> Tambahkan footer dan media queries untuk responsive design.</p>
+                <ul>
+                    <li>Footer dengan social links menggunakan flexbox</li>
+                    <li>Media queries untuk layar mobile</li>
+                    <li>Adjust font size dan spacing</li>
+                </ul>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">HTML - Footer</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">&lt;footer</span> <span class="code-attribute">id</span>=<span class="code-value">"contact"</span><span class="code-tag">&gt;</span>
+    <span class="code-tag">&lt;div</span> <span class="code-attribute">class</span>=<span class="code-value">"social-links"</span><span class="code-tag">&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span>LinkedIn<span class="code-tag">&lt;/a&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span>GitHub<span class="code-tag">&lt;/a&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span>Twitter<span class="code-tag">&lt;/a&gt;</span>
+        <span class="code-tag">&lt;a</span> <span class="code-attribute">href</span>=<span class="code-value">"#"</span><span class="code-tag">&gt;</span>Email<span class="code-tag">&lt;/a&gt;</span>
+    <span class="code-tag">&lt;/div&gt;</span>
+    <span class="code-tag">&lt;p&gt;</span>&copy; 2025 Your Name. All rights reserved.<span class="code-tag">&lt;/p&gt;</span>
+<span class="code-tag">&lt;/footer&gt;</span></code></pre>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-filename">CSS - Footer & Responsive</span>
+                    <button class="copy-button" onclick="copyCode(this)">
+                        <span class="btn-text">Copy</span>
+                    </button>
+                </div>
+                <div class="code-content">
+                    <pre><code><span class="code-tag">/* Footer */</span>
+                    <pre><code><span class="code-selector">footer</span> {
+    <span class="code-property">background</span>: <span class="code-value">#333</span>;
+    <span class="code-property">color</span>: white;
+    <span class="code-property">text-align</span>: center;
+    <span class="code-property">padding</span>: <span class="code-number">2rem</span>;
+}
+
+<span class="code-selector">.social-links</span> {
+    <span class="code-property">display</span>: flex;
+    <span class="code-property">justify-content</span>: center;
+    <span class="code-property">gap</span>: <span class="code-number">1.5rem</span>;
+    <span class="code-property">margin-bottom</span>: <span class="code-number">1rem</span>;
+}
+
+<span class="code-selector">.social-links a</span> {
+    <span class="code-property">color</span>: white;
+    <span class="code-property">text-decoration</span>: none;
+    <span class="code-property">transition</span>: color <span class="code-number">0.3s</span>;
+}
+
+<span class="code-selector">.social-links a:hover</span> {
+    <span class="code-property">color</span>: <span class="code-value">#667eea</span>;
+}
+
+<span class="code-comment">/* Responsive Design */</span>
+<span class="code-keyword">@media</span> (<span class="code-property">max-width</span>: <span class="code-number">768px</span>) {
+    <span class="code-selector">.hero h1</span> {
+        <span class="code-property">font-size</span>: <span class="code-number">2rem</span>;
+    }
+    
+    <span class="code-selector">.hero p</span> {
+        <span class="code-property">font-size</span>: <span class="code-number">1rem</span>;
+    }
+    
+    <span class="code-selector">nav</span> {
+        <span class="code-property">gap</span>: <span class="code-number">1rem</span>;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function copyCode(button) {
+            const codeCard = button.closest('.code-card');
+            const codeContent = codeCard.querySelector('pre code');
+            const textToCopy = codeContent.innerText;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btnText = button.querySelector('.btn-text');
+                const originalText = btnText.textContent;
+
+                btnText.textContent = 'Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    btnText.textContent = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Failed to copy code. Please try again.');
+            });
+        }
+    </script>
+</body>
+
+</html>
